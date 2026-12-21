@@ -115,6 +115,8 @@ All routes below require a valid session cookie (and `x-concord-org` on browser 
 | `POST /api/assets/:id/registers` | member | `{ csv, asOf, source?, reconcile? }` (up to 10 MiB) | `201` (new) or `200` (identical duplicate) `{ registerId, ..., run }`; `400`/`404`/`413` | 20 / 10 min per user (`reconcile`, when `reconcile !== false`) |
 | `POST /api/assets/:id/registers/preview` | member | `{ csv, asOf, rows? }` | `200` parsed register preview & validation issues; `400`/`404` | none |
 | `DELETE /api/assets/:id/registers/:registerId` | member | — | `200` `{ ok: true }`; `404` | none |
+| `GET /api/assets/:id/journal` | member | Query: `limit?`, `before?` | `200` journal entries, newest first; `404` | none |
+| `DELETE /api/assets/:id/journal` | member | — | `200` delete summary; `404` | none |
 | `POST /api/assets/:id/journal` | member | `{ csv, mode?, allowPartial? }` (`mode`: `"merge"` \| `"replace"`, up to 10 MiB) | `201` journal import summary; `400`/`404`/`413` | none |
 | `POST /api/assets/:id/journal/preview` | member | `{ csv, mode?, allowPartial?, rows? }` | `200` parsed journal preview & validation issues; `400`/`404` | none |
 | `DELETE /api/assets/:id/journal/:entryRef` | member | — | `200` `{ ok: true }`; `404` | none |

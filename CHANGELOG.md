@@ -56,6 +56,9 @@ Everything to date; Concord's history begins 2026-10 with the commits below.
 
 ### Added
 
+- A sign-off note or corporate action you were typing when your session expired is back in its form
+  after you sign in again (#834). Drafts stay in that browser tab, are deleted when you save, cancel
+  the action form or sign out, and are never shown to another person who signs in.
 - The Reconciliation tab lists the loaded journal entries with their matched status, deletes one or
   all of them, and says how many entries the last import overwrote. The API gains
   `GET /api/assets/:id/journal` and `DELETE /api/assets/:id/journal` (#824).

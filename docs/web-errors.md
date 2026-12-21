@@ -48,6 +48,10 @@ No screen branches on the status code. The one status-specific behaviour is the 
 workspace (`showOrg(undefined)`) and sets the member to `null`, so every screen drops back to the
 signed-out view at once, wherever the call came from.
 
+Sign-off notes and corporate action forms being typed at that moment are kept in the tab's
+`sessionStorage` (`drafts.ts`) and restored when the same person signs in again. An explicit sign-out,
+here or in another tab, deletes them, and so does a different person signing in.
+
 A 401 from a credential endpoint (a wrong password at sign-in, accepting an invitation as the wrong
 person) does not sign anyone out: it only shows its message inline.
 

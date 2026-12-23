@@ -352,17 +352,17 @@ export function BreakTable({
   onChange: () => void;
 }) {
   const [query, setQuery] = useRouteQuery();
-  const typeFilter = query.get("type") ?? "";
-  const rawStatus = query.get("status") ?? "";
+  const typeFilter = query.get("breakType") ?? "";
+  const rawStatus = query.get("breakStatus") ?? "";
   const statusFilter =
     rawStatus === "open" || rawStatus === "acknowledged" || rawStatus === "resolved" ? rawStatus : "";
-  const rawSeverity = query.get("severity") ?? "";
+  const rawSeverity = query.get("breakSeverity") ?? "";
   const severityFilter =
     rawSeverity === "high" || rawSeverity === "medium" || rawSeverity === "low" ? rawSeverity : "";
-  const rawSort = query.get("sort") ?? "";
+  const rawSort = query.get("breakSort") ?? "";
   const sortCol: SortColumn | "" =
     rawSort === "severity" || rawSort === "difference" || rawSort === "firstSeen" ? rawSort : "";
-  const sortDir: SortDir = query.get("dir") === "asc" ? "asc" : "desc";
+  const sortDir: SortDir = query.get("breakDir") === "asc" ? "asc" : "desc";
 
   const open = linkedBreak(query, link);
   const setOpen = (key: string | null) => setQuery({ ...link, break: key ?? undefined });
@@ -385,12 +385,12 @@ export function BreakTable({
     const nextSort = patch.sort !== undefined ? patch.sort : sortCol;
     const nextDir = patch.dir !== undefined ? patch.dir : sortDir;
     const changes: Record<string, string | undefined> = {};
-    if (patch.type !== undefined) changes.type = patch.type || undefined;
-    if (patch.status !== undefined) changes.status = patch.status || undefined;
-    if (patch.severity !== undefined) changes.severity = patch.severity || undefined;
+    if (patch.type !== undefined) changes.breakType = patch.type || undefined;
+    if (patch.status !== undefined) changes.breakStatus = patch.status || undefined;
+    if (patch.severity !== undefined) changes.breakSeverity = patch.severity || undefined;
     if (patch.sort !== undefined || patch.dir !== undefined) {
-      changes.sort = nextSort || undefined;
-      changes.dir = nextSort ? nextDir : undefined;
+      changes.breakSort = nextSort || undefined;
+      changes.breakDir = nextSort ? nextDir : undefined;
     }
     setQuery(changes);
   };

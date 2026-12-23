@@ -445,19 +445,32 @@ describe("severity column, filtering, sorting, and URL query reflection (#793)",
 
     await userEvent.selectOptions(screen.getByLabelText("Filter by type"), "QUANTITY_MISMATCH");
     expect(screen.getByText("2 of 3 breaks")).toBeInTheDocument();
-    expect(location.hash).toContain("type=QUANTITY_MISMATCH");
+    expect(location.hash).toContain("breakType=QUANTITY_MISMATCH");
 
     await userEvent.selectOptions(screen.getByLabelText("Filter by status"), "open");
     expect(screen.getByText("1 of 3 breaks")).toBeInTheDocument();
-    expect(location.hash).toContain("status=open");
+    expect(location.hash).toContain("breakStatus=open");
 
     await userEvent.selectOptions(screen.getByLabelText("Filter by severity"), "high");
     expect(screen.getByText("0 of 3 breaks")).toBeInTheDocument();
-    expect(location.hash).toContain("severity=high");
+    expect(location.hash).toContain("breakSeverity=high");
 
     await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     expect(screen.getByText("3 of 3 breaks")).toBeInTheDocument();
     expect(location.hash).toBe("#/a/asset-1/reconciliation");
+  });
+
+  it("keeps its filters apart from the positions filter's own status key", async () => {
+    history.replaceState(null, "", "/#/a/asset-1/reconciliation?status=mismatch");
+    show(sampleBreaks);
+
+    await userEvent.selectOptions(screen.getByLabelText("Filter by status"), "open");
+    expect(location.hash).toContain("status=mismatch");
+    expect(location.hash).toContain("breakStatus=open");
+    expect(screen.getByText("2 of 3 breaks")).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(location.hash).toBe("#/a/asset-1/reconciliation?status=mismatch");
   });
 
   it("sorts by severity, difference magnitude, and first seen, and initializes filters from URL query", async () => {
@@ -469,8 +482,8 @@ describe("severity column, filtering, sorting, and URL query reflection (#793)",
     expect(within(bodyRows()[0]!).getByText("High")).toBeInTheDocument();
     expect(within(bodyRows()[1]!).getByText("Medium")).toBeInTheDocument();
     expect(within(bodyRows()[2]!).getByText("Low")).toBeInTheDocument();
-    expect(location.hash).toContain("sort=severity");
-    expect(location.hash).toContain("dir=desc");
+    expect(location.hash).toContain("breakSort=severity");
+    expect(location.hash).toContain("breakDir=desc");
 
     // Sort by difference magnitude descending: |-5000| -> |250| -> |10|
     await userEvent.click(screen.getByRole("button", { name: /^Difference/ }));
